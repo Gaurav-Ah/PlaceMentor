@@ -2,10 +2,9 @@ services:
   - type: web
     name: placementor-api
     runtime: python
-    rootDir: backend
     plan: free
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: ENV
@@ -15,7 +14,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        value: https://placementor.vercel.app
+        value: https://placementor-api.onrender.com
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
