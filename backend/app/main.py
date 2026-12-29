@@ -13,7 +13,7 @@ from app.seed import seed_database
 
 settings = get_settings()
 
-FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+FRONTEND_DIST = Path(__file__).resolve().parents[1] / "static_frontend"
 
 
 @asynccontextmanager
