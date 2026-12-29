@@ -1,3 +1,9 @@
+databases:
+  - name: placementor-db
+    plan: free
+    databaseName: placementor
+    user: placementor
+
 services:
   - type: web
     name: placementor-api
@@ -11,11 +17,13 @@ services:
       - key: ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: placementor-db
+          property: connectionString
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_URL
-        sync: false
+        value: https://placementor.vercel.app
       - key: GEMINI_API_KEY
         sync: false
       - key: GEMINI_MODEL
